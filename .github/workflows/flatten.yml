@@ -3,7 +3,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  workflows: write
 jobs:
   flatten:
     runs-on: ubuntu-latest
@@ -15,6 +14,7 @@ jobs:
           cp -a peakloop/. /tmp/flat/
           rm -rf peakloop
           cp -a /tmp/flat/. ./
+          rm -f .github/workflows/ci.yml
           ls -la
           ls .github/workflows
       - name: Commit flattened files
