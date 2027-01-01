@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>Add workout</h1>
+<form method="post">
+<label>Title <input name="title" required value="Endurance Ride"></label>
+<label>Date <input type="date" name="date" value="{{ request.args.get('date','') }}"></label>
+<label>Sport <select name="sport"><option>cycling</option><option>running</option><option>swimming</option><option>strength</option><option>triathlon</option></select></label>
+<label>Duration (seconds) <input type="number" name="duration_s" value="3600"></label>
+<button>Save planned workout</button></form>
+<p>Or <a href="/builder?user={{ user.id }}">build a structured workout</a> with intervals.</p>
+{% endblock %}

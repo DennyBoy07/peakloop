@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Coach dashboard</h1>
+<h2>Athletes</h2><ul>{% for a in athletes %}<li>{{ a.name }} ({{ a.role }}) — FTP {{ a.ftp }}W
+<form method="post" action="/coach/athlete/{{ a.id }}/assign-plan?user={{ user.id }}"><input type="date" name="start"><select name="plan_id"><option value="1">8-Week Aerobic Base Builder</option><option value="2">6-Week FTP Builder</option><option value="3">8-Week 10K Run Plan</option><option value="4">12-Week Sprint Triathlon</option><option value="5">16-Week Marathon Base</option><option value="6">4-Week Strength Foundation</option></select><button>Apply plan</button></form></li>{% endfor %}</ul>
+<p>Coach Directory / Coach Match: directory structure is here; listing yourself is free — there is no paid coach network to copy (network, not code).</p>
+<h2>Messages</h2><ul>{% for m in msgs %}<li><b>{{ m.name }}:</b> {{ m.body }} <small>{{ m.created_at }}</small></li>{% else %}<li>No messages yet.</li>{% endfor %}</ul>
+<form method="post" action="/coach/message?user={{ user.id }}"><select name="to_id">{% for u in all_users %}<option value="{{ u.id }}">{{ u.name }}</option>{% endfor %}</select><input name="body" placeholder="Message an athlete" required><button>Send</button></form>
+<p>Notifications: workout uploads, comments and threshold suggestions are shown on this dashboard and in the activity feed. Email digests: configurable in Settings.</p>
+{% endblock %}

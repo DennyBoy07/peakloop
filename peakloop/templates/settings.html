@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>Settings</h1>
+<form method="post">
+<h2>Thresholds</h2>
+<label>FTP (W) <input type="number" name="ftp" value="{{ user.ftp }}"></label>
+<label>Threshold HR (bpm) <input type="number" name="threshold_hr" value="{{ user.threshold_hr }}"></label>
+<label>Threshold pace (s/km) <input type="number" name="threshold_pace" value="{{ user.threshold_pace }}"></label>
+<label>Weight (kg) <input type="number" step="0.1" name="weight_kg" value="{{ user.weight_kg }}"></label>
+<h2>BYOK — bring your own keys (nothing is paid by PeakLoop)</h2>
+<label>LLM API key (AI Workout Generator) <input name="openai_key" value="{{ keys.openai_key }}" placeholder="sk-..."></label>
+<label>Garmin client ID <input name="garmin_client_id" value="{{ keys.garmin_client_id }}"></label>
+<label>COROS client ID <input name="coros_client_id" value="{{ keys.coros_client_id }}"></label>
+<label>Strava client ID <input name="strava_client_id" value="{{ keys.strava_client_id }}"></label>
+<label>WHOOP client ID <input name="whoop_client_id" value="{{ keys.whoop_client_id }}"></label>
+<label>Ōura client ID <input name="oura_client_id" value="{{ keys.oura_client_id }}"></label>
+<button>Save settings</button></form>
+<p>Units: metric/imperial toggle is in the calendar layout options (see COMPARISON.md #93). Email digest of upcoming workouts: daily at 06:00 (configurable via the cron note in README).</p>
+{% endblock %}

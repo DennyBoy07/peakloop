@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Dashboard — PeakLoop{% endblock %}
+{% block body %}
+<h1>Athlete Home</h1>
+<div class="cards">
+<div class="card"><h3>Fitness (CTL)</h3><p class="big">{{ today.ctl }}</p></div>
+<div class="card"><h3>Fatigue (ATL)</h3><p class="big">{{ today.atl }}</p></div>
+<div class="card"><h3>Form (TSB)</h3><p class="big">{{ today.tsb }}</p><p>{{ form }}</p></div>
+<div class="card"><h3>Fitness ramp / week</h3><p class="big">{{ ramp }}</p></div>
+<div class="card"><h3>This week</h3><p>{{ week.hours }}h &middot; {{ week.tss }} TSS &middot; {{ week.distance_km }} km<br>{{ week.completed }}/{{ week.workouts }} workouts done</p></div>
+</div>
+<h2>Performance Management Chart (70 days)</h2>
+<div class="chart"><svg viewBox="0 0 700 220" width="100%">
+{% set maxv = 120 %}{% for c in chart %}
+{% if loop.index0 > 0 %}
+<line x1="{{ (loop.index0-1)*10 }}" y1="{{ 210 - chart[loop.index0-1].ctl*1.6 }}" x2="{{ loop.index0*10 }}" y2="{{ 210 - c.ctl*1.6 }}" stroke="#2563eb" stroke-width="2"/>
+<line x1="{{ (loop.index0-1)*10 }}" y1="{{ 210 - chart[loop.index0-1].atl*1.6 }}" x2="{{ loop.index0*10 }}" y2="{{ 210 - c.atl*1.6 }}" stroke="#dc2626" stroke-width="2"/>
+<line x1="{{ (loop.index0-1)*10 }}" y1="{{ 210 - (chart[loop.index0-1].tsb+40)*1.6 }}" x2="{{ loop.index0*10 }}" y2="{{ 210 - (c.tsb+40)*1.6 }}" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4 3"/>
+{% endif %}{% endfor %}
+<text x="8" y="18" fill="#2563eb">CTL fitness</text><text x="120" y="18" fill="#dc2626">ATL fatigue</text><text x="240" y="18" fill="#16a34a">TSB form</text>
+</svg></div>
+<h2>Upcoming workouts</h2><ul>{% for w in upcoming %}<li><a href="/workout/{{ w.id }}?user={{ user.id }}">{{ w.date }} — {{ w.title }}</a> ({{ w.sport }}, {{ w.planned_tss }} TSS)</li>{% else %}<li>No planned workouts — <a href="/plans?user={{ user.id }}">apply a plan</a> or <a href="/builder?user={{ user.id }}">build one</a>.</li>{% endfor %}</ul>
+<h2>Recent completed</h2><ul>{% for w in recent %}<li><a href="/workout/{{ w.id }}?user={{ user.id }}">{{ w.date }} — {{ w.title }}</a> — {{ w.actual_tss }} TSS</li>{% else %}<li>None yet.</li>{% endfor %}</ul>
+<h2>Zones</h2><h3>Power (FTP {{ user.ftp }}W)</h3><table><tr><th>Zone</th><th>Watts</th></tr>{% for z in power_zones %}<tr><td>{{ z.name }}</td><td>{{ z.low }}{% if z.high %}–{{ z.high }}{% else %}+{% endif %}</td></tr>{% endfor %}</table>
+<h3>Heart rate (threshold {{ user.threshold_hr }} bpm)</h3><table><tr><th>Zone</th><th>bpm</th></tr>{% for z in hr_zones %}<tr><td>{{ z.name }}</td><td>{{ z.low }}{% if z.high %}–{{ z.high }}{% else %}+{% endif %}</td></tr>{% endfor %}</table>
+<p><a href="/export?format=csv&user={{ user.id }}">Export CSV</a> &middot; <a href="/export?format=json&user={{ user.id }}">Export JSON</a></p>
+{% endblock %}

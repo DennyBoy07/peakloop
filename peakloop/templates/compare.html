@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Workout Comparison</h1>
+{% if rows %}<table><tr><th></th>{% for w in rows %}<th>{{ w.title }}</th>{% endfor %}</tr>
+<tr><td>Date</td>{% for w in rows %}<td>{{ w.date }}</td>{% endfor %}</tr>
+<tr><td>Duration</td>{% for w in rows %}<td>{{ w.duration_s }}s</td>{% endfor %}</tr>
+<tr><td>Distance</td>{% for w in rows %}<td>{{ w.distance_m }}m</td>{% endfor %}</tr>
+<tr><td>TSS</td>{% for w in rows %}<td>{{ w.actual_tss or w.planned_tss }}</td>{% endfor %}</tr>
+</table>{% else %}<p>Pass workout ids: /compare?id=1&amp;id=2</p>{% endif %}
+{% endblock %}

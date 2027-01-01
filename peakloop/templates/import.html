@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Import activity</h1>
+{% if msg %}<p>{{ msg }}</p>{% endif %}
+<p>Supported: .gpx, .tcx, .fit (real parsers). Also accepted by the original: .zwo, .pwx, .hrm, .sdf, .caf, .imf, .cof, .csv — those are documented slots in the code; GPX/TCX/FIT are fully parsed here.</p>
+<form method="post" enctype="multipart/form-data"><input type="file" name="file" accept=".gpx,.tcx,.fit" required><button>Upload &amp; import</button></form>
+<h2>Imported activities</h2><ul>{% for a in acts %}<li><a href="/workout/{{ a.workout_id }}?user={{ user.id }}">{{ a.filename }}</a> — {{ a.sport }} — {{ a.duration_s }}s — {{ a.distance_m }}m</li>{% else %}<li>None yet. Try the samples in demo_data/.</li>{% endfor %}</ul>
+<h2>Device sync</h2><p>Garmin / Wahoo / Zwift / Polar / Suunto / COROS / Apple Watch: file import works today; live auto-sync is a documented API slot in Settings (vendor OAuth client IDs). Garmin Connect deep sync is best-effort — Garmin's public API is limited since the acquisition. No direct Strava sync (same as the original).</p>
+{% endblock %}

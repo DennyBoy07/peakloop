@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% block body %}
+<h1>Indoor trainer</h1>
+<p>Structured-workout player with live power targets. This is <b>not</b> a 3D multiplayer world — TrainingPeaks Virtual's real-world physics/drafting engine is out of scope by design (see COMPARISON.md).</p>
+<form method="get"><input type="hidden" name="user" value="{{ user.id }}">
+<select name="workout">{% for w in workouts %}<option value="{{ w.id }}">{{ w.title }}</option>{% endfor %}</select><button>Load workout</button></form>
+{% if selected %}
+<h2>{{ selected.title }}</h2>
+<div id="player" data-workout='{{ selected.workout | tojson }}' data-ftp="{{ user.ftp }}">
+<p>Current step: <b id="step-name">—</b> &middot; target <b id="step-target">—</b> &middot; <span id="step-time">0:00</span> / <span id="step-total">0:00</span></p>
+<div class="powerbar"><div id="power-fill"></div></div>
+<p>Target power: <b id="target-w">—</b>W &middot; FTP {{ user.ftp }}W</p>
+<button onclick="startPlayer()">Start</button> <button onclick="stopPlayer()">Stop</button>
+<p><small>GPXplore-style route rides: import any GPX and ride its elevation profile indoors — elevation is read from the file and shown as the target gradient.</small></p>
+</div>
+<script>
+let timer=null, idx=0, remain=0;
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function showStep(){
+  const w=JSON.parse(document.getElementById("player").dataset.workout);
+  const ftp=+document.getElementById("player").dataset.ftp;
+  const st=w.steps[idx]; if(!st){document.getElementById("step-name").textContent="Done!";return;}
+  document.getElementById("step-name").textContent=st.type+" (x"+(st.repeat||1)+")";
+  const t=st.target||{}; let label="—", watts=0;
+  if(t.kind==="power"&&t.unit==="%ftp"){const mid=((t.low||0)+(t.high||0))/2; label=mid+"% FTP"; watts=Math.round(ftp*mid/100);}
+  else if(t.kind==="hr"){label=(t.low||"")+"–"+(t.high||"")+" bpm";}
+  else if(t.kind==="rpe"){label="RPE "+(t.low||"")+"–"+(t.high||"");}
+  document.getElementById("step-target").textContent=label;
+  document.getElementById("target-w").textContent=watts||"—";
+  document.getElementById("power-fill").style.width=Math.min(100, watts/ftp*100)+"%";
+  document.getElementById("step-total").textContent=fmt(st.duration_s);
+}
+function tick(){
+  const w=JSON.parse(document.getElementById("player").dataset.workout);
+  if(idx>=w.steps.length){stopPlayer();document.getElementById("step-name").textContent="Workout complete!";return;}
+  if(remain<=0){idx++; if(idx>=w.steps.length){tick();return;} remain=w.steps[idx].duration_s; showStep();}
+  document.getElementById("step-time").textContent=fmt(remain); remain--;
+}
+function startPlayer(){idx=0; const w=JSON.parse(document.getElementById("player").dataset.workout); remain=w.steps[0].duration_s; showStep(); timer=setInterval(tick,1000);}
+function stopPlayer(){clearInterval(timer);}
+showStep();
+</script>
+{% endif %}
+{% endblock %}

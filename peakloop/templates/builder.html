@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Structured Workout Builder</h1>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+{% if result %}<p class="ok">Saved to calendar. Planned TSS: {{ planned }}</p>{% endif %}
+<p>Steps: warmup / interval / steady / cooldown / rest / ramp / freeride / strength. Target kinds: power (%ftp), hr (bpm), pace (s/km), rpe (1–10). Example below — edit and save.</p>
+<form method="post">
+<label>Date <input type="date" name="date"></label>
+<textarea name="workout_json" rows="22" cols="80">{{ workout | tojson(indent=2) if workout else '{"name": "2x20 Threshold", "sport": "cycling", "steps": [{"type": "warmup", "duration_s": 600, "target": {"kind": "power", "low": 50, "high": 60, "unit": "%ftp"}}, {"type": "interval", "duration_s": 1200, "repeat": 2, "target": {"kind": "power", "low": 95, "high": 100, "unit": "%ftp"}, "note": "20 min at FTP"}, {"type": "rest", "duration_s": 300, "target": {"kind": "power", "low": 50, "high": 55, "unit": "%ftp"}}, {"type": "cooldown", "duration_s": 600, "target": {"kind": "power", "low": 45, "high": 55, "unit": "%ftp"}}]}' }}</textarea>
+<button>Save workout &amp; add to calendar</button></form>
+<p>AI Workout Generator: <a href="/settings?user={{ user.id }}">add your own LLM key in Settings</a> (BYOK slot — PeakLoop never fakes AI output).</p>
+{% endblock %}

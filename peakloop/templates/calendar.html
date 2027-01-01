@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Calendar — PeakLoop{% endblock %}
+{% block body %}
+<h1>Training Calendar — week of {{ monday }}</h1>
+<p><a href="/calendar?week={{ prev_week }}&user={{ user.id }}">&larr; Prev week</a> | <a href="/calendar?week={{ next_week }}&user={{ user.id }}">Next week &rarr;</a></p>
+<p>Week summary: {{ week.hours }}h &middot; {{ week.tss }} TSS &middot; {{ week.distance_km }} km &middot; {{ week.completed }}/{{ week.workouts }} done</p>
+{% if atp %}<p><b>ATP this week:</b> {% for p in atp %}{{ p.phase }} ({{ p.start }}–{{ p.end }}), {% endfor %}</p>{% endif %}
+{% if goals %}<p><b>Goals/events:</b> {% for g in goals %}{{ g.name }} — {{ g.race_date }} (priority {{ g.priority }}) {% endfor %}</p>{% endif %}
+<div class="weekgrid">{% for d in days %}
+<div class="day"><h3>{{ d.date.strftime('%a %d %b') }}</h3>
+{% for w in d.workouts %}
+<div class="tile {{ w.compliance or w.status }}"><a href="/workout/{{ w.id }}?user={{ user.id }}">{{ w.title }}</a><br><small>{{ w.sport }} &middot; {{ w.planned_tss or w.actual_tss }} TSS &middot; {{ w.status }}</small>
+{% if w.status == 'planned' %}<form method="post" action="/workout/{{ w.id }}/complete?user={{ user.id }}"><button>Mark done</button></form>{% endif %}
+</div>{% endfor %}
+<a class="add" href="/workout/new?user={{ user.id }}&date={{ d.date }}">+ Add workout</a>
+</div>{% endfor %}</div>
+<p><a href="/workout/new?user={{ user.id }}">+ New workout</a> &middot; <a href="/atp?user={{ user.id }}">Annual Training Plan</a> &middot; <a href="/export?format=csv&user={{ user.id }}">Export calendar (CSV)</a> — calendar export to Google/Outlook/Apple: use the CSV in your calendar app (direct OAuth sync is a documented slot in Settings).</p>
+{% endblock %}

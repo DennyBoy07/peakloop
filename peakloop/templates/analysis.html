@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h1>Analysis — Performance Management Chart</h1>
+{% if today %}<p>CTL {{ today.ctl }} &middot; ATL {{ today.atl }} &middot; TSB {{ today.tsb }} — {{ form }}</p>{% endif %}
+<div class="chart"><svg viewBox="0 0 700 220" width="100%">
+{% for c in chart %}{% if loop.index0 > 0 %}
+<line x1="{{ (loop.index0-1)*10 }}" y1="{{ 210 - chart[loop.index0-1].ctl*1.6 }}" x2="{{ loop.index0*10 }}" y2="{{ 210 - c.ctl*1.6 }}" stroke="#2563eb" stroke-width="2"/>
+<line x1="{{ (loop.index0-1)*10 }}" y1="{{ 210 - chart[loop.index0-1].atl*1.6 }}" x2="{{ loop.index0*10 }}" y2="{{ 210 - c.atl*1.6 }}" stroke="#dc2626" stroke-width="2"/>
+{% endif %}{% endfor %}</svg></div>
+<h2>Peak Performances (best efforts, all activities)</h2>
+<ul>{% for d,v in peaks.items() %}<li>{{ d }}s best avg power: {{ v }}W</li>{% else %}<li>No power data yet — import an activity.</li>{% endfor %}</ul>
+<h2>Modeled Power / Power Duration Curve</h2>
+<p>mFTP {{ modeled.mftp }}W &middot; Pmax (5s) {{ modeled.pmax }}W &middot; FRC {{ modeled.frc_kj }} kJ</p>
+<h2>Compare workouts</h2>
+<p><a href="/compare?user={{ user.id }}">Open comparison</a> (add ?id=&lt;workout id&gt;&amp;id=&lt;workout id&gt; to compare up to 3).</p>
+<h2>StackUp percentiles</h2>
+<p>Partial: percentiles need a real user base. Endpoint <code>/api/stackup</code> is live; values populate as athletes join. Your own CTL/TSB are the reference today.</p>
+{% endblock %}

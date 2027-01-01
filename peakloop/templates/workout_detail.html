@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ w.title }}</h1>
+<p>{{ w.date }} &middot; {{ w.sport }} &middot; {{ w.status }} &middot; {{ w.duration_s }}s &middot; {{ w.distance_m }}m &middot; planned {{ w.planned_tss }} TSS &middot; actual {{ w.actual_tss }} TSS</p>
+{% if w.workout_json %}<p><a href="/workout/{{ w.id }}/zwo?user={{ user.id }}">Download .ZWO (Zwift/device)</a></p>
+<pre>{{ w.workout_json }}</pre>{% endif %}
+{% if analysis %}
+<h2>Analysis</h2>
+<p>NP {{ analysis.np }}W &middot; TSS {{ analysis.tss }}{% if analysis.decoupling is not none %} &middot; decoupling {{ analysis.decoupling }}%{% endif %}</p>
+<h3>Peak Performances (best avg power)</h3><ul>{% for d,v in analysis.best.items() %}<li>{{ d }}s: {{ v }}W</li>{% endfor %}</ul>
+<h3>Interval Detection</h3><ul>{% for iv in analysis.intervals %}<li>{{ iv.start_s }}s–{{ iv.end_s }}s: {{ iv.duration_s }}s at {{ iv.avg_power }}W ({{ iv.pct_ftp }}% FTP)</li>{% else %}<li>No sustained intervals above 90% FTP detected.</li>{% endfor %}</ul>
+<h3>Climb Detection</h3><ul>{% for cl in analysis.climbs %}<li>Climb: +{{ cl.gain_m }}m elevation gain</li>{% else %}<li>No significant climbs detected.</li>{% endfor %}</ul>
+<h3>Power trace (first 600 points)</h3>
+<div class="chart"><svg viewBox="0 0 600 120" width="100%">
+{% set mx = analysis.totals.max_power or 1 %}
+{% for p in analysis.series %}{% if p.power %}<rect x="{{ loop.index0 }}" y="{{ 120 - p.power/mx*110 }}" width="1" height="{{ p.power/mx*110 }}" fill="#2563eb"/>{% endif %}{% endfor %}
+</svg></div>
+<h3>Heart rate trace</h3>
+<div class="chart"><svg viewBox="0 0 600 120" width="100%">
+{% set mh = analysis.totals.max_hr or 1 %}
+{% for p in analysis.series %}{% if p.hr %}<rect x="{{ loop.index0 }}" y="{{ 120 - p.hr/mh*110 }}" width="1" height="{{ p.hr/mh*110 }}" fill="#dc2626"/>{% endif %}{% endfor %}
+</svg></div>
+{% endif %}
+<h2>Comments</h2><ul>{% for c in comments %}<li><b>{{ c.name }}:</b> {{ c.body }}</li>{% else %}<li>No comments yet.</li>{% endfor %}</ul>
+<form method="post" action="/workout/{{ w.id }}/comment?user={{ user.id }}"><input name="body" placeholder="Add a comment (coach or athlete)" required><button>Comment</button></form>
+{% endblock %}

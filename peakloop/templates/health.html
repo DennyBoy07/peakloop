@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<h1>Health metrics</h1>
+<form method="post">
+<label>Date <input type="date" name="date"></label>
+<label>Weight (kg) <input type="number" step="0.1" name="weight_kg"></label>
+<label>Sleep (h) <input type="number" step="0.1" name="sleep_h"></label>
+<label>HRV (ms) <input type="number" name="hrv_ms"></label>
+<label>Resting HR <input type="number" name="resting_hr"></label>
+<label>Soreness (1–10) <input type="number" name="soreness" min="1" max="10"></label>
+<label>Mood (1–10) <input type="number" name="mood" min="1" max="10"></label>
+<label>Notes <input name="notes"></label>
+<button>Log metric</button></form>
+<table><tr><th>Date</th><th>Weight</th><th>Sleep</th><th>HRV</th><th>RHR</th><th>Soreness</th><th>Mood</th></tr>
+{% for r in rows %}<tr><td>{{ r.date }}</td><td>{{ r.weight_kg }}</td><td>{{ r.sleep_h }}</td><td>{{ r.hrv_ms }}</td><td>{{ r.resting_hr }}</td><td>{{ r.soreness }}</td><td>{{ r.mood }}</td></tr>{% endfor %}</table>
+<p>Ōura / WHOOP / MyFitnessPal deep syncs need those vendors' partner approvals — manual logging works today; OAuth slots are in Settings.</p>
+{% endblock %}

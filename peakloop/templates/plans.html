@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Training Plan Library</h1>
+<p>PeakLoop's own free plans (the original's paid Plan Store catalogue is copyrighted coach content — we ship our own free library + builder instead).</p>
+<table><tr><th>Plan</th><th>Sport</th><th>Level</th><th>Weeks</th><th>h/wk</th><th></th></tr>
+{% for p in plans %}<tr><td><b>{{ p.name }}</b><br><small>{{ p.description }}</small></td><td>{{ p.sport }}</td><td>{{ p.level }}</td><td>{{ p.weeks }}</td><td>{{ p.description }}</td>
+<td><form method="post" action="/plans/{{ p.id }}/apply?user={{ user.id }}"><input type="date" name="start"><button>Apply to calendar</button></form></td></tr>{% endfor %}</table>
+{% endblock %}

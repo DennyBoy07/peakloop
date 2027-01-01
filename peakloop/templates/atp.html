@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>Annual Training Plan (Friel periodisation)</h1>
+<form method="post">
+<label>Goal / A-race name <input name="goal_name" value="A-race"></label>
+<label>Race date <input type="date" name="race_date" required></label>
+<label>Priority <select name="priority"><option>A</option><option>B</option><option>C</option></select></label>
+<label>Sport <select name="sport"><option>cycling</option><option>running</option><option>triathlon</option></select></label>
+<label>Weeks available <input type="number" name="weeks" value="23"></label>
+<button>Generate ATP</button></form>
+{% if phases %}<h2>Your season</h2><table><tr><th>Phase</th><th>Start</th><th>End</th><th>Weeks</th><th>Focus</th></tr>
+{% for p in phases %}<tr><td>{{ p.phase }}</td><td>{{ p.start }}</td><td>{{ p.end }}</td><td>{{ p.weeks }}</td><td>{{ p.focus }}</td></tr>{% endfor %}</table>
+<p>ATP items also appear in the calendar week summary.</p>{% endif %}
+{% endblock %}

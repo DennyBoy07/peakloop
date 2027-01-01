@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>Workout Library</h1>
+<ul>{% for w in saved %}<li><a href="/workout/{{ w.id }}?user={{ user.id }}">{{ w.title }}</a> — {{ w.sport }} — {{ w.planned_tss }} TSS <a href="/workout/{{ w.id }}/zwo?user={{ user.id }}">.ZWO</a></li>{% else %}<li>No saved structured workouts yet — build one in the <a href="/builder?user={{ user.id }}">Workout Builder</a>.</li>{% endfor %}</ul>
+<h2>Strength Workout Builder</h2>
+<p>Pick exercises, set RPE / sets / reps. 1RM trend is tracked from logged strength sessions.</p>
+<table><tr><th>Exercise</th><th>Muscle</th><th>RPE</th><th>Sets</th><th>Reps</th></tr>
+{% for e in strength %}<tr><td>{{ e.name }}</td><td>{{ e.muscle }}</td><td>{{ e.rpe }}</td><td>{{ e.sets }}</td><td>{{ e.reps }}</td></tr>{% endfor %}</table>
+{% endblock %}

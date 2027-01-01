@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PeakLoop{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body><header><a class="logo" href="/?user={{ user.id if user else 1 }}">&#9650; PeakLoop</a>
+<nav><a href="/?user={{ user.id if user else 1 }}">Dashboard</a>
+<a href="/calendar?user={{ user.id if user else 1 }}">Calendar</a>
+<a href="/builder?user={{ user.id if user else 1 }}">Workout Builder</a>
+<a href="/library?user={{ user.id if user else 1 }}">Library</a>
+<a href="/plans?user={{ user.id if user else 1 }}">Plans</a>
+<a href="/atp?user={{ user.id if user else 1 }}">ATP</a>
+<a href="/analysis?user={{ user.id if user else 1 }}">Analysis</a>
+<a href="/import?user={{ user.id if user else 1 }}">Import</a>
+<a href="/health-metrics?user={{ user.id if user else 1 }}">Health</a>
+<a href="/coach?user={{ user.id if user else 1 }}">Coach</a>
+<a href="/indoor?user={{ user.id if user else 1 }}">Indoor</a>
+<a href="/settings?user={{ user.id if user else 1 }}">Settings</a></nav>
+<span class="who">{{ user.name if user else '' }} &middot; FTP {{ user.ftp if user else '' }}W</span></header>
+<main>{% block body %}{% endblock %}</main>
+<footer>PeakLoop &mdash; free clean-room training platform. No TrainingPeaks branding. MIT.</footer>
+</body></html>
